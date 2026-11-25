@@ -13,14 +13,15 @@
 
 ## Verification Pipeline
 
-Every PR runs `.github/workflows/ci.yml`:
+Every push and PR runs `.github/workflows/ci.yml`:
 1. **`quality (Node 22, ubuntu-24.04)`**:
    - `pnpm typecheck` (`tsc --noEmit`)
    - `pnpm lint` (`eslint .`)
-   - `pnpm test:ci` (`40` files / `205` Vitest unit & RTL tests)
+   - `pnpm check:claims` (banned-claims gate over `src/`, `app/`, `content/`, `public/` incl. SVG, plus blog dates against each post's first commit; the job checks out full history for this)
+   - `pnpm test:ci` (`58` files / `266` Vitest unit & RTL tests)
    - `pnpm automation:check` (`content:validate` + `proof:validate` across `92` entries)
-   - `pnpm media:check` (`7.76 MB <= 12.00 MB`)
-   - `pnpm build && pnpm budget:check` (`77` pages, `<= 30 kB gz` App CSS, `0` Three leaks)
+   - `pnpm media:check` (`7.41 MB <= 12.00 MB`)
+   - `pnpm build && pnpm budget:check` (`137` pages, `<= 68 kB gz` App CSS, `0` Three leaks)
 2. **`e2e` (Chromium Playwright)**:
    - Full public & unlisted route crawl (`e2e/crawler.spec.ts`)
    - WCAG 2.1 AA automated Axe audits in Light, Dark, and `375x812` viewports (`e2e/a11y.spec.ts`)

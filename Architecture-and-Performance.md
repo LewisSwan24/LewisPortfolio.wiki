@@ -1,30 +1,34 @@
+**English** · [简体中文](Architecture-and-Performance-zh)
+
 # Architecture and Performance
 
-## Rendering Boundaries & SSG Protection
+## Rendering
 
-All primary public routes (`/`, `/projects`, `/projects/[slug]`, `/about`, `/lab`, `/hire`, `/resume`, `/contact`, `/blog`, `/blog/[slug]`) are built as **Server Components** with `generateStaticParams()`, generating **`137/137`** static outputs (`● (SSG)` / `○ (Static)`).
+- Public pages are React Server Components and are generated at build time with `generateStaticParams()`. The build of 29 Nov 2026 generated 137 pages.
+- Neither root layout (`app/layout.tsx`, `app/[locale]/layout.tsx`) calls `headers()`. Calling it would turn every page into a per-request render.
+- English is served without a prefix (`/projects`) and Chinese under `/zh` (`/zh/projects`), through next-intl.
+- Case-study text lives in typed modules under `src/data/cases/`, not in the message files. The client receives only the interface strings it uses.
+- Search suggestions and `/llms.txt` are static routes (`force-static`). They are fetched when needed instead of being bundled into every page.
+- Fonts are self-hosted (`app/fonts/`: Inter and Space Grotesk, under the SIL Open Font License), so a build does not depend on Google Fonts. Chinese text uses the visitor's system fonts.
 
-Key architectural constraints:
-- **Zero `headers()` in Root/Locale Layouts**: Neither `app/layout.tsx` nor `app/[locale]/layout.tsx` invokes `headers()`, preventing automatic de-optimization of static routes into dynamic SSR.
-- **Lean `next-intl` Client Payload**: Case study narratives live in TypeScript registry modules (`src/data/cases/*.ts`) rather than `src/messages/{en,zh}.json`. `NextIntlClientProvider` forwards only the 13 client UI namespaces required in interactive leaves.
-- **Static JSON Endpoints**: Search autocomplete (`cmdk`) and machine-readable indexing read `force-static` `/search-index/{en,zh}` and `/llms.txt` instead of shipping raw search indexes inside the shared layout JS chunk.
+## Keeping heavy code off the page
 
-## Lazy Three.js & GSAP Isolation
+- **Three.js.** The 3D views first render an SVG version on the server, with keyboard-accessible controls. The WebGL version (`SpecimenAxisWebGL`, `HardwareFieldWebGL`) loads with `next/dynamic(..., { ssr: false })` only when the element scrolls into view and the browser supports WebGL2. A budget check fails the build if Three.js code ends up in a route chunk.
+- **GSAP.** One shared setup (`src/lib/motion/gsap.ts`) is used by the components that animate. Each animation is cleaned up when its component unmounts, and nothing animates when the visitor prefers reduced motion. Case pages reveal their sections with CSS only.
 
-- **Three.js Specimen Kernel (`src/components/three/`)**: `SpecimenAxisCanvas` and `HardwareFieldCanvas` render an immediate `0ms` SSR SVG coordinate frame with keyboard-accessible pills and detail cards. `SpecimenAxisWebGL` is loaded via `next/dynamic(..., { ssr: false })` only when visible via `IntersectionObserver` and WebGL2 capability detection passes.
-- **Scoped GSAP (`src/lib/motion/gsap.ts`)**: `framer-motion` is removed across the codebase. Interactive decks and `/lab` motion sandboxes bind GSAP through `useGsapContext` cleanup with explicit `prefers-reduced-motion` gating.
+## Ceilings
 
-## Automated Bundle & Media Ceilings
+`pnpm budget:check` reads `.next/static` after every build in CI and fails the build if any ceiling is exceeded.
 
-After every production build, `pnpm budget:check` (`scripts/check-bundle-budget.mjs`) inspects `.next/static`:
-
-| Budget Gate | Hard Ceiling | Latest Measured (`v6.2.0`, 2026-11-25) |
+| Ceiling | Limit (gzip) | 29 Nov 2026 |
 |---|---|---|
-| Largest standard JS chunk | `<= 70 kB gz` | `67.3 kB gz` |
-| Largest lazy 3D WebGL chunk | `<= 160 kB gz` | `82.4 kB gz` |
-| Largest App route chunk | `<= 22 kB gz` | `15.3 kB gz` |
-| Authored App/UI CSS | `<= 68 kB gz` | `39.3 kB gz` |
-| Total CSS (incl. fonts) | `<= 98 kB gz` | `40.3 kB gz` |
-| Three.js leak into `chunks/app/` | `0 chunks` | `0 chunks` |
+| Largest shared JS chunk | 70 kB | 67.3 kB |
+| Largest lazy 3D chunk | 160 kB | 82.4 kB |
+| Largest route chunk | 22 kB | 19.5 kB (`/lab`) |
+| App CSS | 68 kB | 43.4 kB |
+| All CSS, including fonts | 98 kB | 43.8 kB |
+| Three.js inside a route chunk | 0 | 0 |
 
-Project media assets under `public/projects/**` are gated by `pnpm media:check` (`scripts/optimize-media.mjs --check`, `sharp` + `ffmpeg`), currently totaling **`7.41 MB`** against a **`12.00 MB`** ceiling.
+`pnpm media:check` limits images and video under `public/projects/` to 12 MB in total. They came to 7.45 MB on 29 Nov 2026.
+
+Since v7.1 the same step also records every route's size, so a pull request shows how each route changed against master. See [Measurement](Measurement#bundle-size-per-route).

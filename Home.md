@@ -1,18 +1,23 @@
-# LewisPortfolio Engineering Wiki
+**English** · [简体中文](Home-zh)
 
-Welcome to the architecture and engineering reference for **[lewisdong.vercel.app](https://lewisdong.vercel.app)** (`v6.2.0`), a bilingual (`en` / `zh`) Interaction Design & Design Engineering studio log built on **Next.js 15 App Router**, **React 19**, **TypeScript 5.7**, **Tailwind CSS v4**, **Three.js**, **GSAP 3**, **Zod 4**, and **next-intl**.
+# LewisPortfolio wiki
 
-## Core Guides
+Engineering notes for [lewisdong.com](https://lewisdong.com), the bilingual (English and Simplified Chinese) interaction-design portfolio of Lewis Dong. The [README](https://github.com/LewisSwan24/LewisPortfolio#readme) covers what the site contains and how to run it. These pages explain how it is put together and how it is checked.
 
-1. **[[Architecture and Performance|Architecture-and-Performance]]** — Static SSG protection across 137 generated pages, lazy WebGL chunk isolation, `check-bundle-budget.mjs` limits, and media pipeline budgets (`7.41 MB <= 12.00 MB`).
-2. **[[Case Registry and Evidence Model|Case-Registry-and-Evidence-Model]]** — Zod-validated case schemas (`6 listed + 7 unlisted`), `DesignDecisionTradeoffSchema`, hybrid BM25F + 64-dim int8 rationale retrieval that hydrates every answer from static evidence, `/llms.txt`, and static A4 critique PDFs.
-3. **[[Design System and WCAG AAA|Design-System-and-WCAG-AAA]]** — Swiss Editorial Warm Bone White & Deep Charcoal tokens, mathematical `>= 7.0:1` WCAG AAA contrast calibration, 12-column asymmetric grids, and native top-layer `<dialog>` primitives.
-4. **[[Security, Privacy and Testing|Security-Privacy-and-Testing]]** — Layered CSP removing `'unsafe-eval'`, per-request nonce isolation on `/brief/*`, zero-PII strict-enum RUM telemetry (`/api/vitals`), the `266`-test Vitest suite, the banned-claims gate, and Chromium Playwright + Axe QA.
+The wiki describes v7.1 (30 Nov 2026). Figures carry the date they were measured.
 
-## Quick Links
+## Pages
 
-- Production Deployment: <https://lewisdong.vercel.app>
-- Case Studies: `/en/projects` · `/zh/projects`
-- Design Token & Telemetry Workbench: `/en/lab`
-- Hiring Dossier & JD Matcher: `/en/hire`
-- Interactive A4 Critique Print Studio: `/en/brief/print`
+| Page | What it explains |
+|---|---|
+| [Architecture and Performance](Architecture-and-Performance) | How pages are rendered, how heavy code is kept off pages that do not need it, and the bundle and media ceilings. |
+| [Case Registry and Evidence Model](Case-Registry-and-Evidence-Model) | How case studies are stored and validated, which cases are public, how design decisions are recorded, and how AI search stays tied to that evidence. |
+| [Design System and Accessibility](Design-System-and-Accessibility) | Colour tokens and their contrast tests, type, native dialogs, and the site-wide accessibility report. |
+| [Security, Privacy and Testing](Security-Privacy-and-Testing) | Content Security Policy, what the telemetry endpoints accept, rate limits, and the test suites. |
+| [Measurement](Measurement) | The v7.1 measurement base: field data, its attribution, client errors, the Lighthouse baseline, bundle history and line counts. |
+
+## Where to look on the live site
+
+- Case studies: [`/projects`](https://lewisdong.com/projects) · [`/zh/projects`](https://lewisdong.com/zh/projects)
+- Field data and demos: [`/lab`](https://lewisdong.com/lab)
+- Hiring material: [`/hire`](https://lewisdong.com/hire)

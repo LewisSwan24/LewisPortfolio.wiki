@@ -1,28 +1,42 @@
+**English** · [简体中文](Security-Privacy-and-Testing-zh)
+
 # Security, Privacy and Testing
 
-## Layered Content Security Policy (`next.config.js` & `middleware.ts`)
+## Response headers and Content Security Policy
 
-1. **Production `'unsafe-eval'` Removal**: `next.config.js` permits `'unsafe-eval'` strictly when `NODE_ENV === "development"` (for Next.js dev Fast Refresh) and removes it completely from production responses.
-2. **Tightened Directives**: All routes set `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and explicit `frame-src` allowlists for companion live embeds.
-3. **Dynamic `/brief/*` Isolation**: `middleware.ts` matches both `/[locale]/brief/*` and `as-needed` unprefixed `/brief/*` paths, attaching per-request cryptographic nonces (`x-request-nonce`), `x-csp-layer: dynamic-brief`, and `Cache-Control: private, no-store` while leaving static SSG layouts untouched.
+`next.config.js` sets the headers for every route:
 
-## Zero-PII Telemetry & Abuse Controls
+- **CSP:** `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, and an allowlist for `frame-src`. `'unsafe-eval'` is added to `script-src` only in development, where Next.js needs it for Fast Refresh.
+- **Other headers:** `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` and `Strict-Transport-Security`.
 
-- **Anonymous RUM (`app/api/vitals/route.ts`)**: Enforces `VitalsBeaconSchema` (`.strict()`) accepting only enum `metric` (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`, `INTERACTION`), bounded numeric `value`, and enum `routeGroup` / `interactionTarget`. Any arbitrary key (email, userAgent, custom strings) returns `400`.
-- **Contact & Matching Limits**: `app/api/contact/route.ts` applies honeypot checks, Zod validation, and `3 req / 10 min` IP-hash rate limiting; `app/api/ai/match/route.ts` enforces `20 req / hr` rate limiting and client-side PII redaction before dispatch.
+`/brief/*` pages are generated per request. For them, `middleware.ts` adds a fresh nonce on each request (`x-nonce`), marks the response `x-csp-layer: dynamic-brief`, and sets `Cache-Control: private, no-store`. Static pages are left as they are.
 
-## Verification Pipeline
+## What the telemetry endpoints accept
 
-Every push and PR runs `.github/workflows/ci.yml`:
-1. **`quality (Node 22, ubuntu-24.04)`**:
-   - `pnpm typecheck` (`tsc --noEmit`)
-   - `pnpm lint` (`eslint .`)
-   - `pnpm check:claims` (banned-claims gate over `src/`, `app/`, `content/`, `public/` incl. SVG, plus blog dates against each post's first commit; the job checks out full history for this)
-   - `pnpm test:ci` (`58` files / `266` Vitest unit & RTL tests)
-   - `pnpm automation:check` (`content:validate` + `proof:validate` across `92` entries)
-   - `pnpm media:check` (`7.41 MB <= 12.00 MB`)
-   - `pnpm build && pnpm budget:check` (`137` pages, `<= 68 kB gz` App CSS, `0` Three leaks)
-2. **`e2e` (Chromium Playwright)**:
-   - Full public & unlisted route crawl (`e2e/crawler.spec.ts`)
-   - WCAG 2.1 AA automated Axe audits in Light, Dark, and `375x812` viewports (`e2e/a11y.spec.ts`)
-   - Feature specs (`simulators.spec.ts`, `v37`–`v39`, `v42`–`v45`) validating `0` `securitypolicyviolation` events, A4 QR critique PDFs, BM25 hydration, and WebGL silent fallback.
+The telemetry endpoints collect no personal data. Each one validates its input with a strict Zod schema and rejects anything else.
+
+| Endpoint | Accepts | Also |
+|---|---|---|
+| `/api/vitals` | A metric name from a fixed list (LCP, INP, CLS, FCP, TTFB, interaction), a number, and a route group from a fixed list. Since v7.1, optional attribution: a CSS selector, a script URL without query string, and timing phases. | Requests from bots and automated browsers are dropped. Selectors and URLs that do not match the expected shape are dropped. |
+| `/api/errors` | An error message, the top stack frame and a route group. | Bodies over the size limit get `413`. Messages are scrubbed in the browser and again on the server: query strings, email addresses, tokens and long hex or base64 runs are removed. Errors from browser extensions are ignored. Each page sends at most five reports. |
+
+Both endpoints keep their data in Upstash for 31 days (the dashboards show the last 30), with a cap on how much is stored each day. Without Upstash, they keep it in memory. The [Measurement](Measurement) page shows how the data is used.
+
+The `/lab` page shows scrubbed error messages and selectors in public. There is no per-IP rate limit on these two endpoints, so anyone could post strings that pass the scrubbing. Adding one would mean storing a hashed IP address; that decision is still open.
+
+## Other limits
+
+- **Contact form:** a hidden honeypot field, Zod validation, and at most 3 messages per IP address per 10 minutes.
+- **AI search and critique:** a shared limit of 20 requests per hour per IP address, and input scrubbing before anything is sent on.
+
+## Test suites
+
+| Suite | Tool | Size on 29 Nov 2026 |
+|---|---|---|
+| Unit and component | Vitest 4 with Testing Library, coverage through v8 | 737 tests in 93 files |
+| End-to-end on the production build | Playwright, Chromium, 4 workers | 533 tests in 48 spec files |
+| End-to-end, nightly | Playwright, WebKit (`webkit.yml`) | same specs |
+| Accessibility | axe-core: whole-site report plus feature specs | see [Design System and Accessibility](Design-System-and-Accessibility) |
+| Performance | Lighthouse 12, mobile, against a committed baseline | see [Measurement](Measurement) |
+
+The [README](https://github.com/LewisSwan24/LewisPortfolio#how-changes-are-checked) lists every CI check, and shows which ones block a pull request.

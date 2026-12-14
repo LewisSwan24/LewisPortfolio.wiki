@@ -10,7 +10,7 @@
 - 英文路径不带前缀（`/projects`），中文路径在 `/zh` 下（`/zh/projects`），由 next-intl 处理。
 - 案例正文放在 `src/data/cases/` 下的类型化模块里，不放进语言文件。客户端只收到实际用到的界面文案。
 - 搜索建议和 `/llms.txt` 是静态路由（`force-static`），需要时再请求，不打包进每个页面。
-- 字体自托管（`app/fonts/`：Lexend、Shantell Sans 和站酷快乐体，采用 SIL Open Font License），构建不依赖 Google Fonts。站酷快乐体只保留中文页面标题用到的字，其他中文使用访客系统自带的字体。
+- 字体自托管（`app/fonts/`：Lexend、Shantell Sans、站酷快乐体和 Geist Mono，采用 SIL Open Font License），构建不依赖 Google Fonts。站酷快乐体只保留中文页面标题用到的字，其他中文使用访客系统自带的字体。
 
 ## 不让重型代码拖累页面
 

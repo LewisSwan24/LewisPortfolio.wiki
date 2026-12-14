@@ -29,7 +29,7 @@
 
 - **页面标题：** Shantell Sans Bold，中文标题用站酷快乐体。
 - **其余文字：** Lexend，400 和 600 两个字重。中文按系统已有字体依次回退到 Noto Sans SC、PingFang SC、Microsoft YaHei。
-- **代码：** Geist Mono。
+- **代码：** Geist Mono，只有页面里有代码时才下载。
 - **字号：** 主要用 12、13、15 和 20px，页面标题更大。
 
 ## 对话框

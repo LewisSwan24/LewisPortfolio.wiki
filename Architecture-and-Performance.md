@@ -10,7 +10,7 @@
 - English is served without a prefix (`/projects`) and Chinese under `/zh` (`/zh/projects`), through next-intl.
 - Case-study text lives in typed modules under `src/data/cases/`, not in the message files. The client receives only the interface strings it uses.
 - Search suggestions and `/llms.txt` are static routes (`force-static`). They are fetched when needed instead of being bundled into every page.
-- Fonts are self-hosted (`app/fonts/`: Lexend, Shantell Sans and ZCOOL KuaiLe, under the SIL Open Font License), so a build does not depend on Google Fonts. ZCOOL KuaiLe is cut down to the characters used in Chinese page titles. All other Chinese text uses the visitor's system fonts.
+- Fonts are self-hosted (`app/fonts/`: Lexend, Shantell Sans, ZCOOL KuaiLe and Geist Mono, under the SIL Open Font License), so a build does not depend on Google Fonts. ZCOOL KuaiLe is cut down to the characters used in Chinese page titles. All other Chinese text uses the visitor's system fonts.
 
 ## Keeping heavy code off the page
 

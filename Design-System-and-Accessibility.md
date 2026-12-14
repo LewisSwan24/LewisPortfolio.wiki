@@ -29,7 +29,7 @@ On those three backgrounds, body text measures at least 12.2:1 in light and 13.1
 
 - **Page title:** Shantell Sans Bold. Chinese titles use ZCOOL KuaiLe.
 - **Everything else:** Lexend, 400 and 600. Chinese falls back to Noto Sans SC, PingFang SC or Microsoft YaHei, whichever the system has.
-- **Code:** Geist Mono.
+- **Code:** Geist Mono, downloaded only on pages that show code.
 - **Sizes:** mostly 12, 13, 15 and 20px, with larger page titles.
 
 ## Dialogs

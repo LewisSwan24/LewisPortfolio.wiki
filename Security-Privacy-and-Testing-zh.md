@@ -35,7 +35,7 @@
 | 测试 | 工具 | 2026 年 12 月 14 日的规模 |
 |---|---|---|
 | 单元测试和组件测试 | Vitest 4 和 Testing Library，覆盖率由 v8 统计 | 106 个文件，1,150 个测试 |
-| 在生产构建上跑的端到端测试 | Playwright，Chromium，4 个 worker | 51 个 spec 文件，556 个测试 |
+| 在生产构建上跑的端到端测试 | Playwright，Chromium，4 个 worker | 51 个 spec 文件，557 个测试 |
 | 截图比对 | Playwright（`visual.yml`），与已提交的基线比较 | 48 张：12 个页面，浅色和深色，390 和 1440 px 两种宽度 |
 | 每晚的端到端测试 | Playwright，WebKit（`webkit.yml`） | 同一批 spec |
 | 无障碍 | axe-core：全站报告加功能测试 | 见[设计系统与无障碍](Design-System-and-Accessibility-zh) |

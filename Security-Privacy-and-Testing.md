@@ -35,7 +35,7 @@ The `/lab` page shows scrubbed error messages and selectors in public. There is 
 | Suite | Tool | Size on 14 Dec 2026 |
 |---|---|---|
 | Unit and component | Vitest 4 with Testing Library, coverage through v8 | 1,150 tests in 106 files |
-| End-to-end on the production build | Playwright, Chromium, 4 workers | 556 tests in 51 spec files |
+| End-to-end on the production build | Playwright, Chromium, 4 workers | 557 tests in 51 spec files |
 | Screenshots | Playwright (`visual.yml`), compared with committed baselines | 48: 12 pages, light and dark, 390 and 1440 px wide |
 | End-to-end, nightly | Playwright, WebKit (`webkit.yml`) | same specs |
 | Accessibility | axe-core: whole-site report plus feature specs | see [Design System and Accessibility](Design-System-and-Accessibility) |

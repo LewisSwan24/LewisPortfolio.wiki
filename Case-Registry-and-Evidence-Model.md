@@ -1,6 +1,6 @@
 **English** · [简体中文](Case-Registry-and-Evidence-Model-zh)
 
-# Case Registry and Evidence Model
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/registry-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/registry-en-light.png" alt="Case Registry and Evidence Model" width="880"></picture>
 
 ## Case records
 
@@ -28,8 +28,10 @@ Every listed case records at least two decisions, in English and Chinese, using 
 
 `/ai` and `app/api/ai/match/route.ts` answer questions about the work. The design keeps every answer tied to stored evidence:
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/search-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/search-en-light.png" alt="A question is scrubbed, matched against stored evidence, and answered with stored text." width="880"></picture>
+
 1. **Input.** `redactPii()` removes email addresses, phone numbers and URLs, and the query is cut to 1,200 characters.
-2. **Retrieval.** The corpus holds 157 chunks: the listed cases, the essays, the interaction patterns and the audits. It is searched with BM25F plus a precomputed 64-dimension `int8` semantic index (`pnpm semantic:build`). Evidence types are weighted: design rationale 2.8, research quotes 2.4, stated limits 2.0, narrative 1.0.
+2. **Retrieval.** The corpus held 133 chunks on 14 Dec 2026: the listed cases, the essays, the interaction patterns and the audits. It is searched with BM25F plus a precomputed 64-dimension `int8` semantic index (`pnpm semantic:build`). Evidence types are weighted: design rationale 2.8, research quotes 2.4, stated limits 2.0, narrative 1.0.
 3. **Output.** If an OpenAI or Gemini key is configured, the model may only return identifiers (`slug`, `evidenceIds`, `reasonCode`) that a Zod schema checks. The text the visitor reads is copied from the stored corpus (`EVIDENCE_CORPUS_MAP`), never generated.
 
 The two AI endpoints (match and critique) share one limit: 20 requests per hour per IP address.

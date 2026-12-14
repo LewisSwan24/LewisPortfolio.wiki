@@ -1,34 +1,44 @@
 **English** · [简体中文](Design-System-and-Accessibility-zh)
 
-# Design System and Accessibility
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/design-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/design-en-light.png" alt="Design System and Accessibility" width="880"></picture>
+
+## The look: Pencil & Rule
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/look-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/look-en-light.png" alt="The colours in light and dark, and the two typefaces." width="880"></picture>
+
+- **One hand-drawn voice.** Only the page title is hand-drawn. Everything else is Lexend.
+- **One blue.** In light, blue marks links, the main action and the one thing on a page that matters most. Dark uses no hue; the same things turn near-white. Red is kept for errors.
+- **Lines, not shadows.** 1px lines separate cards and rows. There are no shadows.
+- **Icons** come from Bootstrap Icons (MIT), drawn inline in `src/components/ui/Icon.tsx`.
 
 ## Colour tokens
 
-Tokens are CSS custom properties in `src/styles/v4/tokens.css`, switched by `data-theme` on the root element. The same values are exported from `src/lib/design-tokens.ts` for tests.
+Tokens are CSS custom properties in `src/styles/v4/tokens.css`, switched by `data-theme` on the root element. [`/lab/system`](https://lewisdong.com/lab/system) reads that file and lists every token with its contrast.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` / `--bg-alt` / `--surface-2` | `#F6F4EF` / `#FCFBF8` / `#ECE8DF` | `#111110` / `#181816` / `#222220` | Page, cards, raised panels |
-| `--text` | `#151412` | `#F4F2ED` | Headings and body text |
-| `--text-2` | `#3E3A33` | `#D6D3CB` | Secondary text |
-| `--text-3`, `--text-4` | `#4E4940` | `#B8B5AD` | Metadata and captions |
-| `--accent` | `#A63F2A` | `#F4F2ED` | Actions and focus |
+| `--bg` / `--surface` / `--surface-2` | `#F5F5F7` / `#FFFFFF` / `#F0F0F3` | `#111113` / `#1C1C1F` / `#2A2A2E` | Page, cards, quiet fills |
+| `--border` | `#8A8A8E` | `#77777F` | Every line |
+| `--text`, `--text-2` | `#2C2C2E` | `#F5F5F5` | Headings and body text |
+| `--text-3`, `--text-4` | `#636366` | `#A8A8B0` | Labels, dates and captions |
+| `--accent` | `#0066CC` | `#F5F5F5` | Links, actions and focus |
 
-`tests/lib/design-tokens.test.ts` computes the contrast of `--text`, `--text-2` and `--text-3` against each background, in both themes, and fails below 7:1. That is WCAG AAA for body text. The rest of the site is held to WCAG 2.2 AA, as described below.
+On those three backgrounds, body text measures at least 12.2:1 in light and 13.1:1 in dark. Labels and captions measure at least 5.2:1 and 6.0:1. WCAG AA asks for 4.5:1.
 
 ## Type
 
-- **Headings:** Space Grotesk, 500 and 700.
-- **Interface and body text:** Inter. Chinese falls back to Noto Sans SC, PingFang SC or Microsoft YaHei, whichever the system has. Letter-spacing returns to normal in Chinese.
-- **Code and figures:** Geist Mono.
-- Inter and Space Grotesk are self-hosted (`app/fonts/`).
+- **Page title:** Shantell Sans Bold. Chinese titles use ZCOOL KuaiLe.
+- **Everything else:** Lexend, 400 and 600. Chinese falls back to Noto Sans SC, PingFang SC or Microsoft YaHei, whichever the system has.
+- **Code:** Geist Mono.
+- **Sizes:** mostly 12, 13, 15 and 20px, with larger page titles.
 
 ## Dialogs
 
-Overlays use the native `<dialog>` element with `.showModal()`. The browser therefore handles focus trapping, `Esc` to close and returning focus to the trigger:
+These overlays use the native `<dialog>` element with `.showModal()`. The browser therefore handles focus trapping, `Esc` to close and returning focus to the trigger:
 
 - `KeyboardShortcutsModal.tsx` (`?` or `⌘/`)
 - `CaseLightbox.tsx` (arrow keys move between images)
+- `DiagramViewer.tsx` (an enlarged case diagram)
 - `PresentationShell.tsx` (`Shift + P`, 16:9 presentation of a case)
 
 Term footnotes (`AnchorNote.tsx`) use the Popover API.
@@ -39,7 +49,6 @@ Term footnotes (`AnchorNote.tsx`) use the Popover API.
 |---|---|---|
 | `pnpm a11y:report` | axe, WCAG 2.2 AA tags, every URL in `/sitemap.xml`, light and dark | every CI run; fails on a serious or critical violation |
 | `e2e/a11y.spec.ts` | selected routes in light, dark and at 375 px wide; fails on a serious or critical violation | every CI run |
-| Ten feature specs with `@axe-core/playwright` | the section of the page each spec is about | every CI run |
-| Contrast unit test | text tokens against backgrounds, 7:1 | every CI run |
+| Twelve feature specs with `@axe-core/playwright` | the section of the page each spec is about | every CI run |
 
 On 29 Nov 2026 the report made 204 checks (102 sitemap URLs in two themes). It found no serious or critical violations; feeds are skipped because they are not HTML. The report checks each page as it first loads. States that appear only after interaction, such as an open dialog, are not covered by it.

@@ -1,15 +1,16 @@
 **English** · [简体中文](Architecture-and-Performance-zh)
 
-# Architecture and Performance
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/architecture-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/architecture-en-light.png" alt="Architecture and Performance" width="880"></picture>
 
 ## Rendering
 
-- Public pages are React Server Components and are generated at build time with `generateStaticParams()`. The build of 29 Nov 2026 generated 137 pages.
-- Neither root layout (`app/layout.tsx`, `app/[locale]/layout.tsx`) calls `headers()`. Calling it would turn every page into a per-request render.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/flow-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/flow-en-light.png" alt="Case text goes to the server, which turns it into HTML for the visitor. Three.js views, search suggestions and /llms.txt are fetched later, only when needed." width="880"></picture>
+
+- Public pages are React Server Components. `generateStaticParams()` lists them for the build, but most are still rendered when a visitor asks for them. On 14 Dec 2026, `/lab/system` was the only page on the live site served ready-made.
 - English is served without a prefix (`/projects`) and Chinese under `/zh` (`/zh/projects`), through next-intl.
 - Case-study text lives in typed modules under `src/data/cases/`, not in the message files. The client receives only the interface strings it uses.
 - Search suggestions and `/llms.txt` are static routes (`force-static`). They are fetched when needed instead of being bundled into every page.
-- Fonts are self-hosted (`app/fonts/`: Inter and Space Grotesk, under the SIL Open Font License), so a build does not depend on Google Fonts. Chinese text uses the visitor's system fonts.
+- Fonts are self-hosted (`app/fonts/`: Lexend, Shantell Sans and ZCOOL KuaiLe, under the SIL Open Font License), so a build does not depend on Google Fonts. ZCOOL KuaiLe is cut down to the characters used in Chinese page titles. All other Chinese text uses the visitor's system fonts.
 
 ## Keeping heavy code off the page
 
@@ -20,15 +21,15 @@
 
 `pnpm budget:check` reads `.next/static` after every build in CI and fails the build if any ceiling is exceeded.
 
-| Ceiling | Limit (gzip) | 29 Nov 2026 |
+| Ceiling | Limit (gzip) | 14 Dec 2026 |
 |---|---|---|
 | Largest shared JS chunk | 70 kB | 67.3 kB |
 | Largest lazy 3D chunk | 160 kB | 82.4 kB |
-| Largest route chunk | 22 kB | 19.5 kB (`/lab`) |
-| App CSS | 68 kB | 43.4 kB |
-| All CSS, including fonts | 98 kB | 43.8 kB |
+| Largest route chunk | 22 kB | 19.0 kB (`/lab`) |
+| App CSS | 68 kB | 45.2 kB |
+| All CSS, including fonts | 98 kB | 45.7 kB |
 | Three.js inside a route chunk | 0 | 0 |
 
-`pnpm media:check` limits images and video under `public/projects/` to 12 MB in total. They came to 7.45 MB on 29 Nov 2026.
+`pnpm media:check` limits images and video under `public/projects/` to 12 MB in total. They came to 7.45 MB on 14 Dec 2026.
 
 Since v7.1 the same step also records every route's size, so a pull request shows how each route changed against master. See [Measurement](Measurement#bundle-size-per-route).

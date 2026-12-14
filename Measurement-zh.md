@@ -1,6 +1,6 @@
 [English](Measurement) · **简体中文**
 
-# 测量
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/measurement-zh-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/measurement-zh-light.png" alt="测量" width="880"></picture>
 
 v7.1 建立了一套测量体系，用来回答四个问题：真实访客的体验如何？慢在哪里？哪里出了错？某次改动有没有让网站变慢、变重或更难访问？本页逐一说明每个部分，以及在哪里查看。
 
@@ -76,4 +76,5 @@ git add scripts/lighthouse-baseline.json
 | 版本 | 有效行数 | 单元测试行覆盖率 |
 |---|---|---|
 | v7.0.0 | 57,858 | 43.4% |
-| master，2026 年 11 月 29 日 | 66,631 | 55.7% |
+| v7.1.0 | 66,791 | 56.2% |
+| v7.2.0 | 72,197 | 60.9% |

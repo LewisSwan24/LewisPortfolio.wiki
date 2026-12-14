@@ -1,6 +1,6 @@
 [English](Security-Privacy-and-Testing) · **简体中文**
 
-# 安全、隐私与测试
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/security-zh-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/security-zh-light.png" alt="安全、隐私与测试" width="880"></picture>
 
 ## 响应头与内容安全策略
 
@@ -9,7 +9,7 @@
 - **CSP：** `object-src 'none'`、`base-uri 'self'`、`form-action 'self'`、`frame-ancestors 'none'`，以及 `frame-src` 的白名单。`'unsafe-eval'` 只在开发环境加入 `script-src`，因为 Next.js 的 Fast Refresh 需要它。
 - **其他响应头：** `X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy` 和 `Strict-Transport-Security`。
 
-`/brief/*` 页面按请求生成。对这些页面，`middleware.ts` 每次请求都生成新的 nonce（`x-nonce`），把响应标记为 `x-csp-layer: dynamic-brief`，并设置 `Cache-Control: private, no-store`。静态页面不受影响。
+`/brief/*` 页面按请求生成。对这些页面，`middleware.ts` 每次请求都生成新的 nonce（`x-nonce`），把响应标记为 `x-csp-layer: dynamic-brief`，并设置 `Cache-Control: private, no-store`。其他页面不受影响。
 
 ## 遥测接口接受哪些数据
 
@@ -28,13 +28,15 @@
 
 - **联系表单：** 隐藏的蜜罐字段、Zod 校验，每个 IP 地址 10 分钟内最多 3 条。
 - **AI 检索和评审：** 共用每个 IP 地址每小时 20 次的限额，输入在发出前先脱敏。
+- **MCP 接口（`/api/mcp`）：** 每个 IP 地址每小时 40 次。
 
 ## 测试
 
-| 测试 | 工具 | 2026 年 11 月 29 日的规模 |
+| 测试 | 工具 | 2026 年 12 月 14 日的规模 |
 |---|---|---|
-| 单元测试和组件测试 | Vitest 4 和 Testing Library，覆盖率由 v8 统计 | 93 个文件，737 个测试 |
-| 在生产构建上跑的端到端测试 | Playwright，Chromium，4 个 worker | 48 个 spec 文件，533 个测试 |
+| 单元测试和组件测试 | Vitest 4 和 Testing Library，覆盖率由 v8 统计 | 106 个文件，1,150 个测试 |
+| 在生产构建上跑的端到端测试 | Playwright，Chromium，4 个 worker | 51 个 spec 文件，556 个测试 |
+| 截图比对 | Playwright（`visual.yml`），与已提交的基线比较 | 48 张：12 个页面，浅色和深色，390 和 1440 px 两种宽度 |
 | 每晚的端到端测试 | Playwright，WebKit（`webkit.yml`） | 同一批 spec |
 | 无障碍 | axe-core：全站报告加功能测试 | 见[设计系统与无障碍](Design-System-and-Accessibility-zh) |
 | 性能 | Lighthouse 12，移动端，对照已提交的基线 | 见[测量](Measurement-zh) |

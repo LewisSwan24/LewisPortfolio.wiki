@@ -1,6 +1,6 @@
 **English** · [简体中文](Measurement-zh)
 
-# Measurement
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/measurement-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/measurement-en-light.png" alt="Measurement" width="880"></picture>
 
 v7.1 added a measurement base: what real visitors experience, why, what breaks, and whether a change made the site slower, heavier or less accessible. This page covers each part and where to find it.
 
@@ -76,4 +76,5 @@ Every CI run puts the table in the run summary. Each release saves its numbers i
 | Version | Effective lines | Unit-test line coverage |
 |---|---|---|
 | v7.0.0 | 57,858 | 43.4% |
-| master, 29 Nov 2026 | 66,631 | 55.7% |
+| v7.1.0 | 66,791 | 56.2% |
+| v7.2.0 | 72,197 | 60.9% |

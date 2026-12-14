@@ -1,6 +1,6 @@
 **English** · [简体中文](Security-Privacy-and-Testing-zh)
 
-# Security, Privacy and Testing
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/security-en-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/security-en-light.png" alt="Security, Privacy and Testing" width="880"></picture>
 
 ## Response headers and Content Security Policy
 
@@ -9,7 +9,7 @@
 - **CSP:** `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, and an allowlist for `frame-src`. `'unsafe-eval'` is added to `script-src` only in development, where Next.js needs it for Fast Refresh.
 - **Other headers:** `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` and `Strict-Transport-Security`.
 
-`/brief/*` pages are generated per request. For them, `middleware.ts` adds a fresh nonce on each request (`x-nonce`), marks the response `x-csp-layer: dynamic-brief`, and sets `Cache-Control: private, no-store`. Static pages are left as they are.
+`/brief/*` pages are generated per request. For them, `middleware.ts` adds a fresh nonce on each request (`x-nonce`), marks the response `x-csp-layer: dynamic-brief`, and sets `Cache-Control: private, no-store`. Other pages are left as they are.
 
 ## What the telemetry endpoints accept
 
@@ -28,13 +28,15 @@ The `/lab` page shows scrubbed error messages and selectors in public. There is 
 
 - **Contact form:** a hidden honeypot field, Zod validation, and at most 3 messages per IP address per 10 minutes.
 - **AI search and critique:** a shared limit of 20 requests per hour per IP address, and input scrubbing before anything is sent on.
+- **MCP endpoint (`/api/mcp`):** 40 requests per hour per IP address.
 
 ## Test suites
 
-| Suite | Tool | Size on 29 Nov 2026 |
+| Suite | Tool | Size on 14 Dec 2026 |
 |---|---|---|
-| Unit and component | Vitest 4 with Testing Library, coverage through v8 | 737 tests in 93 files |
-| End-to-end on the production build | Playwright, Chromium, 4 workers | 533 tests in 48 spec files |
+| Unit and component | Vitest 4 with Testing Library, coverage through v8 | 1,150 tests in 106 files |
+| End-to-end on the production build | Playwright, Chromium, 4 workers | 556 tests in 51 spec files |
+| Screenshots | Playwright (`visual.yml`), compared with committed baselines | 48: 12 pages, light and dark, 390 and 1440 px wide |
 | End-to-end, nightly | Playwright, WebKit (`webkit.yml`) | same specs |
 | Accessibility | axe-core: whole-site report plus feature specs | see [Design System and Accessibility](Design-System-and-Accessibility) |
 | Performance | Lighthouse 12, mobile, against a committed baseline | see [Measurement](Measurement) |

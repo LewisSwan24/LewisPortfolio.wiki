@@ -32,7 +32,7 @@
 
 ## 测试
 
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-light.webp" width="880" alt="一次改动怎么上线。读，检查类型、lint、没用到的代码，还有一份不能说的话的清单。测，先跑单元测试，再用真浏览器把整个网站走一遍。量，每一页的无障碍，六个页面的速度，每条路由的大小。上线，合并到 master，lewisdong.com 随之更新。有一步不过就停下。"></picture>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-zh-light.webp" width="880" alt="一次改动怎么上线。读，检查类型、lint、没用到的代码，还有图片和样式的大小。测，先跑单元测试，再用真浏览器把整个网站走一遍。量，每一页的无障碍，六个页面的速度，每条路由的大小。上线，合并到 master，lewisdong.com 随之更新。有一步不过就停下。"></picture>
 
 | 测试 | 工具 | 2026 年 12 月 16 日的规模 |
 |---|---|---|

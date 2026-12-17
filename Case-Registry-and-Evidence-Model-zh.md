@@ -43,7 +43,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/search-zh-dark.png"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/search-zh-light.png" alt="问题先脱敏，再与存档证据匹配，最后用存档文字作答。" width="880"></picture>
 
 1. **输入。** `redactPii()` 去掉邮箱、电话号码和 URL，查询截断到 1,200 个字符。
-2. **检索。** 2026 年 12 月 16 日的语料共 151 段，包括公开案例、文章、交互模式和审查记录。检索用 BM25F 加一个预先计算的 64 维 `int8` 语义索引（`pnpm semantic:build`）。不同证据类型有不同权重：设计理由 2.8，研究引语 2.4，已声明的局限 2.0，叙述 1.0。
+2. **检索。** 2026 年 12 月 17 日的语料共 151 段，包括公开案例、文章、交互模式和审查记录。检索用 BM25F 加一个预先计算的 64 维 `int8` 语义索引（`pnpm semantic:build`）。不同证据类型有不同权重：设计理由 2.8，研究引语 2.4，已声明的局限 2.0，叙述 1.0。
 3. **输出。** 如果配置了 OpenAI 或 Gemini 的 key，模型只能返回经 Zod 校验的标识符（`slug`、`evidenceIds`、`reasonCode`）。访客读到的文字直接取自存档语料（`EVIDENCE_CORPUS_MAP`），不由模型生成。
 
 两个 AI 接口（match 和 critique）共用一个限额：每个 IP 地址每小时 20 次。

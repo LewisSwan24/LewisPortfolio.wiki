@@ -4,7 +4,7 @@
 
 Engineering notes for [lewisdong.com](https://lewisdong.com), the bilingual (English and Simplified Chinese) interaction-design portfolio of Lewis Dong. The [README](https://github.com/LewisSwan24/LewisPortfolio#readme) covers what the site contains and how to run it. These pages explain how it is put together and how it is checked.
 
-The wiki describes the site as it was on 16 December 2026: v7.2, the Pencil & Rule look and nine cases. The [changelog](https://github.com/LewisSwan24/LewisPortfolio/blob/master/CHANGELOG.md) has every version. Figures carry the date they were measured.
+The wiki describes the site as it was on 17 December 2026: v7.2, the Pencil & Rule look and nine cases. The [changelog](https://github.com/LewisSwan24/LewisPortfolio/blob/master/CHANGELOG.md) has every version. Figures carry the date they were measured.
 
 ## Pages
 

@@ -21,15 +21,15 @@
 
 CI 每次构建后，`pnpm budget:check` 都会读取 `.next/static`，任何一项超限都会让构建失败。
 
-| 项目 | 上限（gzip） | 2026 年 12 月 16 日 |
+| 项目 | 上限（gzip） | 2026 年 12 月 17 日 |
 |---|---|---|
 | 最大的共享 JS chunk | 70 kB | 67.3 kB |
 | 最大的懒加载 3D chunk | 160 kB | 82.4 kB |
-| 最大的路由 chunk | 22 kB | 19.1 kB（`/lab`） |
-| 应用 CSS | 68 kB | 47.6 kB |
-| 全部 CSS（含字体） | 98 kB | 48.1 kB |
+| 最大的路由 chunk | 22 kB | 18.9 kB（`/lab`） |
+| 应用 CSS | 68 kB | 45.4 kB |
+| 全部 CSS（含字体） | 98 kB | 45.9 kB |
 | 路由 chunk 中的 Three.js | 0 | 0 |
 
-`pnpm media:check` 把 `public/projects/` 下的图片和视频总量限制在 12 MB 以内。2026 年 12 月 16 日加了三个新案例之后，总量是 10.76 MB。
+`pnpm media:check` 把 `public/projects/` 下的图片和视频总量限制在 12 MB 以内。2026 年 12 月 17 日的总量是 10.21 MB。
 
 从 v7.1 起，这一步还会记录每个路由的体积，pull request 可以逐个路由与 master 对比。详见[测量](Measurement-zh)。

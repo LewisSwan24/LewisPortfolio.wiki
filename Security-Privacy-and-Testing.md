@@ -34,10 +34,10 @@ The `/lab` page shows scrubbed error messages and selectors in public. There is 
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/LewisPortfolio/images/checks-light.webp" width="880" alt="How a change gets in. Read: types, lint and unused code, plus the size of every picture and style sheet. Test: unit tests, then the whole site in a real browser. Measure: accessibility on every page, speed on six, and the size of each route. Publish: merged to master and live on lewisdong.com. One failure stops it."></picture>
 
-| Suite | Tool | Size on 16 Dec 2026 |
+| Suite | Tool | Size on 17 Dec 2026 |
 |---|---|---|
-| Unit and component | Vitest 4 with Testing Library, coverage through v8 | 1,223 tests in 114 files |
-| End-to-end on the production build | Playwright, Chromium, 4 workers | 600 tests in 53 spec files |
+| Unit and component | Vitest 4 with Testing Library, coverage through v8 | 1,185 tests in 109 files |
+| End-to-end on the production build | Playwright, Chromium, 4 workers | 589 tests in 53 spec files |
 | Screenshots | Playwright (`visual.yml`), compared with committed baselines | 48: 12 pages, light and dark, 390 and 1440 px wide |
 | End-to-end, nightly | Playwright, WebKit (`webkit.yml`) | same specs |
 | Accessibility | axe-core: whole-site report plus feature specs | see [Design System and Accessibility](Design-System-and-Accessibility) |

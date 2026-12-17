@@ -4,7 +4,7 @@
 
 这里是 [lewisdong.com](https://lewisdong.com) 的工程说明。该网站是 Lewis Dong 的交互设计作品集，提供英文和简体中文两个版本。网站有哪些内容、怎样在本地运行，见 [README](https://github.com/LewisSwan24/LewisPortfolio/blob/master/README.zh-CN.md)；这里的页面讲它是怎么搭起来的，又是怎么检查的。
 
-本 wiki 对应 2026 年 12 月 16 日的网站，也就是 v7.2、「笔与尺」外观和九个案例。每个版本改了什么，见[更新记录](https://github.com/LewisSwan24/LewisPortfolio/blob/master/CHANGELOG.md)（英文）。文中的数字都注明了测量日期。
+本 wiki 对应 2026 年 12 月 17 日的网站，也就是 v7.2、「笔与尺」外观和九个案例。每个版本改了什么，见[更新记录](https://github.com/LewisSwan24/LewisPortfolio/blob/master/CHANGELOG.md)（英文）。文中的数字都注明了测量日期。
 
 ## 页面
 

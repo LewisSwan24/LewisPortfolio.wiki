@@ -79,4 +79,4 @@ Every CI run puts the table in the run summary. Each release saves its numbers i
 | v7.1.0 | 66,791 | 56.2% |
 | v7.2.0 | 72,197 | 60.9% |
 
-On 16 Dec 2026, after the three new cases, CI counted 75,799 lines with 63.7% coverage.
+On 17 Dec 2026, after three new cases and a cleanup of unused code, CI counted 72,008 lines with 63.4% coverage.

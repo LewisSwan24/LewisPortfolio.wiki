@@ -21,15 +21,15 @@
 
 `pnpm budget:check` reads `.next/static` after every build in CI and fails the build if any ceiling is exceeded.
 
-| Ceiling | Limit (gzip) | 14 Dec 2026 |
+| Ceiling | Limit (gzip) | 16 Dec 2026 |
 |---|---|---|
 | Largest shared JS chunk | 70 kB | 67.3 kB |
 | Largest lazy 3D chunk | 160 kB | 82.4 kB |
-| Largest route chunk | 22 kB | 19.0 kB (`/lab`) |
-| App CSS | 68 kB | 45.2 kB |
-| All CSS, including fonts | 98 kB | 45.7 kB |
+| Largest route chunk | 22 kB | 19.1 kB (`/lab`) |
+| App CSS | 68 kB | 47.6 kB |
+| All CSS, including fonts | 98 kB | 48.1 kB |
 | Three.js inside a route chunk | 0 | 0 |
 
-`pnpm media:check` limits images and video under `public/projects/` to 12 MB in total. They came to 7.45 MB on 14 Dec 2026.
+`pnpm media:check` limits images and video under `public/projects/` to 12 MB in total. They came to 10.76 MB on 16 Dec 2026, after three new cases.
 
 Since v7.1 the same step also records every route's size, so a pull request shows how each route changed against master. See [Measurement](Measurement#bundle-size-per-route).

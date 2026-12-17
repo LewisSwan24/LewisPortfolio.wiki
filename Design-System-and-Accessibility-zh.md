@@ -47,8 +47,8 @@
 
 | 检查 | 范围 | 何时运行 |
 |---|---|---|
-| `pnpm a11y:report` | axe，WCAG 2.2 AA 规则，`/sitemap.xml` 中的每个地址，浅色和深色各一次 | 每次 CI；出现 serious 或 critical 问题即失败 |
+| `pnpm a11y:report` | axe，WCAG 2.2 AA 规则，`/sitemap.xml` 中的每个地址，电脑上的浅色和深色，加上手机上的浅色 | 每次 CI；出现 serious 或 critical 问题即失败 |
 | `e2e/a11y.spec.ts` | 选定路由，分别在浅色、深色和 375 px 宽度下检查；出现 serious 或 critical 问题即失败 | 每次 CI |
 | 另外十二个使用 `@axe-core/playwright` 的功能测试 | 各测试负责的那部分页面 | 每次 CI |
 
-2026 年 11 月 29 日，报告共做了 204 次检查（102 个 sitemap 地址，两种主题），没有发现 serious 或 critical 问题；feed 不是 HTML，所以跳过。报告只检查每个页面刚加载时的状态，需要交互才会出现的状态（例如打开的对话框）不在其范围内。
+2026 年 12 月 16 日，报告共做了 192 次检查。64 个 sitemap 地址在电脑上各查浅色和深色，在手机上查浅色，没有发现 serious 或 critical 问题。其中 6 次因为 feed 不是 HTML 而跳过。报告只检查每个页面刚加载时的状态，需要交互才会出现的状态（例如打开的对话框）不在其范围内。

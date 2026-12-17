@@ -62,7 +62,7 @@ The new metrics come from that run. Tolerances never shrink unless `--fresh` is 
 
 ## Accessibility report
 
-`pnpm a11y:report` runs axe on every page in the sitemap, in light and dark. See [Design System and Accessibility](Design-System-and-Accessibility#accessibility-checks).
+`pnpm a11y:report` runs axe on every page in the sitemap, in light and dark on a desktop and in light on a phone. See [Design System and Accessibility](Design-System-and-Accessibility#accessibility-checks).
 
 ## Effective lines of code
 
@@ -78,3 +78,5 @@ Every CI run puts the table in the run summary. Each release saves its numbers i
 | v7.0.0 | 57,858 | 43.4% |
 | v7.1.0 | 66,791 | 56.2% |
 | v7.2.0 | 72,197 | 60.9% |
+
+On 16 Dec 2026, after the three new cases, CI counted 75,799 lines with 63.7% coverage.

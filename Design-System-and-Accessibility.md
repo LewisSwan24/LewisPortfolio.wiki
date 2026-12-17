@@ -47,8 +47,8 @@ Term footnotes (`AnchorNote.tsx`) use the Popover API.
 
 | Check | Scope | When |
 |---|---|---|
-| `pnpm a11y:report` | axe, WCAG 2.2 AA tags, every URL in `/sitemap.xml`, light and dark | every CI run; fails on a serious or critical violation |
+| `pnpm a11y:report` | axe, WCAG 2.2 AA tags, every URL in `/sitemap.xml`, light and dark on a desktop and light on a phone | every CI run; fails on a serious or critical violation |
 | `e2e/a11y.spec.ts` | selected routes in light, dark and at 375 px wide; fails on a serious or critical violation | every CI run |
 | Twelve feature specs with `@axe-core/playwright` | the section of the page each spec is about | every CI run |
 
-On 29 Nov 2026 the report made 204 checks (102 sitemap URLs in two themes). It found no serious or critical violations; feeds are skipped because they are not HTML. The report checks each page as it first loads. States that appear only after interaction, such as an open dialog, are not covered by it.
+On 16 Dec 2026 the report made 192 checks: 64 sitemap URLs, each in light and dark on a desktop and in light on a phone. It found no serious or critical violations. Six checks were skipped because feeds are not HTML. The report checks each page as it first loads. States that appear only after interaction, such as an open dialog, are not covered by it.
